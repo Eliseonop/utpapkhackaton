@@ -3,6 +3,7 @@ package com.utp.hackaton.core
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -32,8 +33,8 @@ fun AppScreen(
         else -> 0
     }
 
-    val isMainRoute = currentRoute in listOf("home_main", "info_partidos", "map_main", "news_main")
-    val mainRouteForTab = listOf("home_main", "info_partidos", "map_main", "news_main")
+    val isMainRoute = currentRoute in listOf("home_main", "info_content", "map_main", "news_main")
+    val mainRouteForTab = listOf("home_main", "info_content", "map_main", "news_main")
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -47,7 +48,7 @@ fun AppScreen(
                                 popUpTo(mainRouteForTab[selectedTab]) { inclusive = false }
                             }
                         }) {
-                            Icon(Icons.Default.ArrowBack, "Atrás")
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Atrás")
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
@@ -60,7 +61,7 @@ fun AppScreen(
             NavigationBar(
                 containerColor = AppColors.surface,
                 contentColor = AppColors.textPrimary,
-                modifier = Modifier.height(80.dp)
+//                modifier = Modifier.height(70.dp)
             ) {
                 listOf(
                     Triple(0, Icons.Default.Home, "Home"),
@@ -114,10 +115,10 @@ fun AppScreen(
 
 private fun getTitleForRoute(route: String): String = when(route) {
     "home_calendar" -> "Calendario"
-    "home_profile" -> "Perfil"
+    "home_legal" -> "Politicas de Sufragio"
     "map_local" -> "Elegir Local de Votación"
-    "info_multas" -> "Multas Electorales"
-    "info_partidos" -> "Partidos Políticos"
+    "info_avanzado" -> "Busqueda Avanzada"
+    "info_multas" -> "Mis Multas"
     "comercio" -> "Comercio"
     else -> "Detalles"
 }

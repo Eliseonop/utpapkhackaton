@@ -1,4 +1,4 @@
-package com.utp.hackaton.core.informacion.informacion
+package com.utp.hackaton.core.home.multas
 
 import android.webkit.WebView
 import android.webkit.WebViewClient

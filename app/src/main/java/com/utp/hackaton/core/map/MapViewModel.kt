@@ -60,6 +60,10 @@ class MapViewModel @Inject constructor(
         return nearest
     }
 
+    fun cacheUserLocation(location: GeoPoint) {
+        MapDataCache.userLocation = location
+    }
+
     fun getCachedNearest() = MapDataCache.nearestLocations
     fun getCachedUserLocation() = MapDataCache.userLocation
 }

@@ -62,7 +62,8 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.room.ktx)
     implementation(libs.room.runtime)
-    debugImplementation(libs.okhttp.logging.interceptor)
+    implementation(libs.okhttp.logging.interceptor)
+
     implementation(libs.retrofit)
     implementation(libs.okhttp)
     implementation(libs.converter.gson)
@@ -74,6 +75,8 @@ dependencies {
     implementation(libs.osmdroid.android)
     implementation(libs.accompanist.permissions)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.ui)
 
 
     implementation(libs.androidx.core.ktx)

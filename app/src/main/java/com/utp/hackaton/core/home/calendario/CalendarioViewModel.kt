@@ -1,4 +1,4 @@
-package com.utp.hackaton.core.calendario
+package com.utp.hackaton.core.home.calendario
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

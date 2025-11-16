@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.utp.hackaton.core.informacion.informacion.MultasScreen
+import com.utp.hackaton.core.home.multas.MultasScreen
 //import com.utp.hackaton.core.home.HomeDetailScreen
 import com.utp.hackaton.core.home.HomeMainScreen
 //import com.utp.hackaton.core.home.HomeProfileScreen
@@ -13,9 +13,10 @@ import com.utp.hackaton.core.home.HomeMainScreen
 import com.utp.hackaton.core.map.ElegirLocalDeVotacionScreen
 import com.utp.hackaton.core.noticias.ComercioScreen
 import com.utp.hackaton.core.login.LoginScreen
-//import com.utp.hackaton.core.informacion.InformacionContent
-import com.utp.hackaton.core.calendario.CalendarioScreen
-import com.utp.hackaton.core.informacion.partidos.PartidosScreen
+import com.utp.hackaton.core.informacion.InformacionContent
+import com.utp.hackaton.core.home.calendario.CalendarioScreen
+import com.utp.hackaton.core.home.seguridad.SafetyAndLegalScreen
+import com.utp.hackaton.core.informacion.avanzado.AvanzadoScreen
 import com.utp.hackaton.core.map.MapScreen
 import kotlinx.serialization.Serializable
 
@@ -33,9 +34,14 @@ fun NavigationWrapper(activity: ComponentActivity) {
                 HomeMainScreen(navController)
             }
         }
-        composable(AppRoute.CalendarMainRoute.route) {
+        composable(AppRoute.HomeCalendarRoute.route) {
             AppScreen(navController = navController) { _ ->
                 CalendarioScreen(navController)
+            }
+        }
+        composable(AppRoute.HomeLegalRoute.route) {
+            AppScreen(navController = navController) { _ ->
+                SafetyAndLegalScreen(navController)
             }
         }
 //        composable(AppRoute.HomeDetailRoute.route) {
@@ -54,18 +60,23 @@ fun NavigationWrapper(activity: ComponentActivity) {
 //                InformacionContent(navController)
 //            }
 //        }
-        //INFORMACION
         composable(AppRoute.InfoMultasRoute.route) {
             AppScreen(navController = navController) { _ ->
                 MultasScreen(navController)
             }
         }
-
-        composable(AppRoute.InfoPartidosRoute.route) {
+        //INFORMACION
+        composable(AppRoute.InformacionContent.route) {
             AppScreen(navController = navController) { _ ->
-                PartidosScreen(navController)
+                InformacionContent(navController)
             }
         }
+        composable(AppRoute.InfoAvanzadoRoute.route) {
+            AppScreen(navController = navController) { _ ->
+                AvanzadoScreen(navController)
+            }
+        }
+
         //MAPA
         composable(AppRoute.MapMainRoute.route) {
             AppScreen(navController = navController) { _ ->
@@ -95,6 +106,14 @@ sealed class AppRoute(val route: String) {
     @Serializable
     object HomeMainRoute : AppRoute("home_main")
 
+
+    @Serializable
+    object HomeCalendarRoute : AppRoute("home_calendar")
+
+
+    @Serializable
+    object HomeLegalRoute : AppRoute("home_legal")
+
     @Serializable
     object HomeDetailRoute : AppRoute("home_detail")
 
@@ -107,12 +126,12 @@ sealed class AppRoute(val route: String) {
     @Serializable
     object MapLocalRoute : AppRoute("map_local")
 
-    @Serializable
-    object CalendarMainRoute : AppRoute("home_calendar")
-
     //    @Serializable object InfoMainRoute : AppRoute("info_main")
     @Serializable
-    object InfoPartidosRoute : AppRoute("info_partidos")
+    object InformacionContent : AppRoute("info_content")
+
+    @Serializable
+    object InfoAvanzadoRoute : AppRoute("info_avanzado")
 
     @Serializable
     object InfoMultasRoute : AppRoute("info_multas")

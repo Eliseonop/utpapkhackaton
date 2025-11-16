@@ -41,7 +41,6 @@ fun OSMMap(
     val context = LocalContext.current
     var currentMarker by remember { mutableStateOf<Marker?>(null) }
     var votingMarkers by remember { mutableStateOf<List<Marker>>(emptyList()) }
-    var shouldShowNearest by remember { mutableStateOf(false) }
 
     val locationPermissions = rememberMultiplePermissionsState(
         permissions = listOf(
@@ -69,16 +68,51 @@ fun OSMMap(
     val locationOverlay = remember {
         MyLocationNewOverlay(GpsMyLocationProvider(context), mapView).apply {
             enableMyLocation()
-            enableFollowLocation()
-            disableFollowLocation()
         }
     }
 
     DisposableEffect(locationOverlay) {
-        mapView.overlays.add(locationOverlay)
         onDispose {
             locationOverlay.disableMyLocation()
-            mapView.overlays.remove(locationOverlay)
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        if (!locationPermissions.allPermissionsGranted) {
+            locationPermissions.launchMultiplePermissionRequest()
+        }
+    }
+
+    LaunchedEffect(locationPermissions.allPermissionsGranted) {
+        if (locationPermissions.allPermissionsGranted) {
+            locationOverlay.enableMyLocation()
+
+            var attempts = 0
+            while (locationOverlay.myLocation == null && attempts < 30) {
+                kotlinx.coroutines.delay(300)
+                attempts++
+            }
+
+            locationOverlay.myLocation?.let { myLocation ->
+                mapView.controller.animateTo(myLocation, 17.0, 1000)
+
+                currentMarker?.let { mapView.overlays.remove(it) }
+
+                val marker = Marker(mapView).apply {
+                    position = myLocation
+                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+                    title = "Mi ubicación"
+                    icon = BitmapDrawable(
+                        context.resources,
+                        resizeDrawable(context, R.drawable.dibujo, 90, 90)
+                    )
+                }
+                mapView.overlays.add(marker)
+                currentMarker = marker
+                mapView.invalidate()
+
+                viewModel.cacheUserLocation(myLocation)
+            }
         }
     }
 
@@ -92,7 +126,7 @@ fun OSMMap(
 
             val marker = Marker(mapView).apply {
                 position = cachedLocation
-                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                 title = "Mi ubicación"
                 icon = BitmapDrawable(
                     context.resources,
@@ -105,7 +139,7 @@ fun OSMMap(
             val newMarkers = cached.mapIndexed { index, local ->
                 Marker(mapView).apply {
                     position = GeoPoint(local.latitud, local.longitud)
-                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                     title = "${index + 1}. ${local.nombre}"
                     snippet = "${local.direccion}\n${local.distrito}"
                     icon = BitmapDrawable(
@@ -127,24 +161,14 @@ fun OSMMap(
         }
     }
 
-    LaunchedEffect(triggerNearestLocations) {
-        if (triggerNearestLocations) {
-            if (!locationPermissions.allPermissionsGranted) {
-                locationPermissions.launchMultiplePermissionRequest()
-                shouldShowNearest = true
-            } else {
-                shouldShowNearest = true
-            }
-        }
-    }
-
-    LaunchedEffect(locationPermissions.allPermissionsGranted, shouldShowNearest) {
-        if (shouldShowNearest && locationPermissions.allPermissionsGranted) {
+    LaunchedEffect(triggerNearestLocations, locationPermissions.allPermissionsGranted) {
+        if (triggerNearestLocations && locationPermissions.allPermissionsGranted) {
             viewModel.setNearestLoading(true)
+            locationOverlay.enableMyLocation()
 
             var attempts = 0
-            while (locationOverlay.myLocation == null && attempts < 20) {
-                kotlinx.coroutines.delay(200)
+            while (locationOverlay.myLocation == null && attempts < 30) {
+                kotlinx.coroutines.delay(300)
                 attempts++
             }
 
@@ -152,7 +176,6 @@ fun OSMMap(
             if (myLocation == null) {
                 viewModel.setNearestLoading(false)
                 onLocationShown()
-                shouldShowNearest = false
                 return@LaunchedEffect
             }
 
@@ -161,7 +184,7 @@ fun OSMMap(
 
             val marker = Marker(mapView).apply {
                 position = myLocation
-                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                 title = "Mi ubicación"
                 icon = BitmapDrawable(
                     context.resources,
@@ -176,14 +199,13 @@ fun OSMMap(
             if (nearest.isEmpty()) {
                 viewModel.setNearestLoading(false)
                 onLocationShown()
-                shouldShowNearest = false
                 return@LaunchedEffect
             }
 
             val newMarkers = nearest.mapIndexed { index, local ->
                 Marker(mapView).apply {
                     position = GeoPoint(local.latitud, local.longitud)
-                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                     title = "${index + 1}. ${local.nombre}"
                     snippet = "${local.direccion}\n${local.distrito}"
                     icon = BitmapDrawable(
@@ -205,7 +227,8 @@ fun OSMMap(
             mapView.invalidate()
             viewModel.setNearestLoading(false)
             onLocationShown()
-            shouldShowNearest = false
+        } else if (triggerNearestLocations && !locationPermissions.allPermissionsGranted) {
+            locationPermissions.launchMultiplePermissionRequest()
         }
     }
 

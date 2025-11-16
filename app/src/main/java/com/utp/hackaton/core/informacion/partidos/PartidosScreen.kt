@@ -1,6 +1,5 @@
 package com.utp.hackaton.core.informacion.partidos
 
-import android.graphics.BitmapFactory
 import android.graphics.drawable.Drawable
 import android.widget.ImageView
 import androidx.compose.animation.animateContentSize
@@ -10,17 +9,24 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.ReportProblem
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.utp.hackaton.core.AppRoute
+import com.utp.hackaton.core.home.HomeViewModel
+import com.utp.hackaton.core.home.QuickAccessCard
+import com.utp.hackaton.core.home.QuickAccessItem
 import com.utp.hackaton.ui.theme.AppColors
 
 // -------------------------------------------------------------
@@ -36,9 +42,7 @@ fun PartidosScreen(
     var searchText by remember { mutableStateOf("") }
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
+
     ) {
 
         OutlinedTextField(
@@ -70,9 +74,6 @@ fun PartidosScreen(
     }
 }
 
-// -------------------------------------------------------------
-// SKELETON simple (puedes reemplazar por shimmer library)
-// -------------------------------------------------------------
 @Composable
 fun SkeletonList() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -122,9 +123,6 @@ fun SkeletonItem() {
     }
 }
 
-// -------------------------------------------------------------
-// EXPANDABLE CARD - usa AndroidView + tu ImageView.loadFromAssets
-// -------------------------------------------------------------
 @Composable
 fun ExpandableCard(partido: PartidoUi) {
     var expanded by remember { mutableStateOf(false) }
@@ -189,32 +187,74 @@ fun ExpandableCard(partido: PartidoUi) {
 }
 
 
-// -------------------------------------------------------------
-// Helpers
-// -------------------------------------------------------------
 fun dpToPx(dp: Int, context: android.content.Context): Int {
     return (dp * context.resources.displayMetrics.density).toInt()
 }
 
-// -------------------------------------------------------------
-// Extensión que pediste (carga desde assets/logos/<fileName>)
-// Puedes moverla a un archivo util si prefieres.
-// -------------------------------------------------------------
 fun ImageView.loadFromAssets(fileName: String) {
     try {
-        // tu función original abre "logos/$fileName"
         val input = context.assets.open("logos/$fileName")
         val drawable = Drawable.createFromStream(input, null)
         this.setImageDrawable(drawable)
     } catch (e: Exception) {
         e.printStackTrace()
-        // fallback: intenta abrir directamente fileName si ya trae la ruta
+
         try {
             val input = context.assets.open(fileName)
             val drawable = Drawable.createFromStream(input, null)
             this.setImageDrawable(drawable)
         } catch (ignored: Exception) {
             // deja el ImageView vacío
+        }
+    }
+}
+@Composable
+fun QuickAccessSection(nav: NavHostController, viewModel: HomeViewModel) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = "Info Rápida",
+            style = MaterialTheme.typography.titleLarge.copy(
+                fontWeight = FontWeight.Bold,
+                color = AppColors.textPrimary
+            ),
+            modifier = Modifier.padding(bottom = 12.dp)
+        )
+
+        val quickAccessItems = listOf(
+
+            QuickAccessItem("Calendario Electoral", Icons.Default.DateRange) {
+                nav.navigate(AppRoute.HomeCalendarRoute.route) {
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
+            QuickAccessItem("Multas Electorales", Icons.Default.ReportProblem) {
+                nav.navigate(AppRoute.InfoMultasRoute.route) {
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
+//            QuickAccessItem("Candidatos y Planes", Icons.Default.Person) {
+//            },
+//            QuickAccessItem("Soy Miembro de Mesa", Icons.Default.Badge) {
+//            }
+        )
+
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            quickAccessItems.chunked(2).forEach { rowItems ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    rowItems.forEach { item ->
+                        QuickAccessCard(
+                            item = item,
+                            modifier = Modifier.weight(1f),
+                            onClick = item.onClick
+                        )
+                    }
+                }
+            }
         }
     }
 }

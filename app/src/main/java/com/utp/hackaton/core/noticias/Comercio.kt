@@ -17,7 +17,7 @@ import androidx.navigation.NavHostController
 fun ComercioScreen(
     nav: NavHostController
 ) {
-    val initialUrl = "https://elcomercio.pe/elecciones/"
+    val initialUrl = "https://elcomercio.pe/noticias/elecciones-2026/"
     var currentUrl by remember { mutableStateOf(initialUrl) }
 
     AndroidView(

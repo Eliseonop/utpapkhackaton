@@ -11,31 +11,29 @@ import javax.inject.Singleton
 
 import okhttp3.logging.HttpLoggingInterceptor
 
-fun provideOkHttp(): OkHttpClient {
-    val logging = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
-    }
-
-    return OkHttpClient.Builder()
-        .addInterceptor(logging)
-        .build()
-}
-
-
 @Module
 @InstallIn(SingletonComponent::class)
-object RetrofitModule {
+object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(): Retrofit {
-        return Retrofit.Builder()
-            .baseUrl("https://apiutphackaton-1.onrender.com/")
-            .client(provideOkHttp())
-            .addConverterFactory(GsonConverterFactory.create())
+    fun provideOkHttp(): OkHttpClient {
+        val logging = HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        }
+        return OkHttpClient.Builder()
+            .addInterceptor(logging)
             .build()
     }
 
+    @Provides
+    @Singleton
+    fun provideRetrofit(client: OkHttpClient): Retrofit =
+        Retrofit.Builder()
+            .baseUrl("https://apiutphackaton-1.onrender.com/")
+            .client(client)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
 
     @Provides
     @Singleton

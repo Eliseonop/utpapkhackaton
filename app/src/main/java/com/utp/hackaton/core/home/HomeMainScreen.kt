@@ -1,23 +1,35 @@
 package com.utp.hackaton.core.home
 
-
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 import androidx.navigation.NavHostController
+import com.utp.hackaton.R
 import com.utp.hackaton.core.AppRoute
 import com.utp.hackaton.ui.theme.AppColors
 
@@ -35,16 +47,37 @@ data class NewsItem(
 )
 
 @Composable
-fun HomeMainScreen(nav: NavHostController) {
+fun HomeMainScreen(
+    nav: NavHostController,
+    viewModel: HomeViewModel = hiltViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsState()
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item { ElectionHeaderCard() }
-        item { QuickAccessSection(nav) }
-        item { ElectoralNewsSection(nav) }
+        item { QuickAccessSection(nav, viewModel) }
+        item { ElectoralNewsSection(nav, viewModel) }
+    }
+
+    if (uiState.showVideoDialog && uiState.videoDescriptor != null) {
+        VideoDialog(
+            videoPath = "vota.mp4",
+            title = "Cómo Votar",
+            onDismiss = { viewModel.hideVideoDialog() }
+        )
+    }
+
+    if (uiState.showCedulaDialog) {
+        VideoDialog(
+            videoPath = "cedula.mp4",
+            title = "Cédula de Votación",
+            onDismiss = { viewModel.hideCedulaVideoDialog() }
+        )
     }
 }
 
@@ -53,7 +86,7 @@ fun ElectionHeaderCard() {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(180.dp),
+            .height(150.dp),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = AppColors.primary),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
@@ -79,11 +112,12 @@ fun ElectionHeaderCard() {
         }
     }
 }
+
 @Composable
-fun QuickAccessSection(nav: NavHostController) {
+fun QuickAccessSection(nav: NavHostController, viewModel: HomeViewModel) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = "Acceso Rápido",
+            text = "Info Rápida",
             style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Bold,
                 color = AppColors.textPrimary
@@ -92,21 +126,23 @@ fun QuickAccessSection(nav: NavHostController) {
         )
 
         val quickAccessItems = listOf(
-            QuickAccessItem("Mi Lugar de Votación", Icons.Default.LocationOn) {
-//                nav.navigate("mi_lugar_votacion")
-            },
+
             QuickAccessItem("Calendario Electoral", Icons.Default.DateRange) {
-                nav.navigate(AppRoute.CalendarMainRoute.route){
+                nav.navigate(AppRoute.HomeCalendarRoute.route) {
                     launchSingleTop = true
                     restoreState = true
                 }
             },
-            QuickAccessItem("Candidatos y Planes", Icons.Default.Person) {
-//                nav.navigate("candidatos_planes")
+            QuickAccessItem("Políticas de Seguridad", Icons.Default.Security) {
+                nav.navigate(AppRoute.HomeLegalRoute.route) {
+                    launchSingleTop = true
+                    restoreState = true
+                }
             },
-            QuickAccessItem("Soy Miembro de Mesa", Icons.Default.Badge) {
-//                nav.navigate("miembro_mesa")
-            }
+//            QuickAccessItem("Candidatos y Planes", Icons.Default.Person) {
+//            },
+//            QuickAccessItem("Soy Miembro de Mesa", Icons.Default.Badge) {
+//            }
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -170,75 +206,6 @@ fun QuickAccessCard(
 
 
 @Composable
-fun ElectoralNewsSection(nav: NavHostController) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Noticias Electorales",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = AppColors.textPrimary
-                    )
-                )
-                TextButton(onClick = { }) {
-                    Text("Ver todas", color = AppColors.primary)
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            val newsItems = listOf(
-                NewsItem(
-                    "ONPE anuncia fechas clave",
-                    "Se confirman las fechas para el proceso electoral 2026",
-                    "Hace 2 horas"
-                ) { },
-                NewsItem(
-                    "Inscripción de organizaciones políticas",
-                    "Plazo para inscripción de nuevos partidos políticos",
-                    "Hace 5 horas"
-                ) { },
-                NewsItem(
-                    "Capacitación virtual para miembros de mesa",
-                    "Inicia programa de capacitación para miembros de mesa",
-                    "Hace 1 día"
-                ) { }
-            )
-
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                newsItems.forEach { news ->
-                    NewsItemCard(news)
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Button(
-                onClick = { },
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = AppColors.primary,
-                    contentColor = Color.White
-                ),
-                shape = RoundedCornerShape(8.dp)
-            ) {
-                Text("Más noticias", fontWeight = FontWeight.Bold)
-            }
-        }
-    }
-}
-
-@Composable
 fun NewsItemCard(news: NewsItem) {
     Card(
         modifier = Modifier
@@ -266,6 +233,191 @@ fun NewsItemCard(news: NewsItem) {
                 text = news.date,
                 style = MaterialTheme.typography.bodySmall.copy(color = AppColors.textTertiary)
             )
+        }
+    }
+}
+
+@Composable
+fun ElectoralNewsSection(nav: NavHostController, viewModel: HomeViewModel) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text(
+            text = "Información Electoral",
+            style = MaterialTheme.typography.titleLarge.copy(
+                fontWeight = FontWeight.Bold,
+                color = AppColors.textPrimary
+            )
+        )
+
+//        VideoCard(
+//            title = "Multas Electorales",
+//            onClick = {
+//                nav.navigate(AppRoute.HomeMultasRoute.route) {
+//                    launchSingleTop = true
+//                    restoreState = true
+//                }
+//            }
+//        )
+
+        VideoCard(
+            title = "Cómo Votar",
+            onClick = { viewModel.showVideoDialog() }
+        )
+
+        ImageCard(
+            imageRes = R.drawable.voto_valido,
+            title = "Voto Válido",
+            onClick = { }
+        )
+
+        VideoCard(
+            title = "Cédula de Votación",
+            onClick = { viewModel.showCedulaVideoDialog() }
+        )
+    }
+}
+
+@Composable
+fun ImageCard(imageRes: Int, title: String, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() },
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Image(
+                painter = painterResource(id = imageRes),
+                contentDescription = title,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 200.dp), // altura mínima para que no quede aplastada
+                contentScale = ContentScale.FillWidth
+            )
+
+//            Text(
+//                text = title,
+//                style = MaterialTheme.typography.titleMedium.copy(
+//                    fontWeight = FontWeight.SemiBold,
+//                    color = AppColors.textPrimary
+//                ),
+//                modifier = Modifier.padding(16.dp)
+//            )
+        }
+    }
+}
+
+@Composable
+fun VideoCard(title: String, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() },
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.PlayCircle,
+                contentDescription = "Reproducir",
+                tint = AppColors.primary,
+                modifier = Modifier.size(48.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppColors.textPrimary
+                )
+            )
+        }
+    }
+}
+
+@Composable
+fun VideoDialog(
+    videoPath: String,
+    title: String,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val exoPlayer = remember {
+        ExoPlayer.Builder(context).build().apply {
+            setMediaItem(MediaItem.fromUri("asset:///$videoPath"))
+            prepare()
+            playWhenReady = true
+            repeatMode = Player.REPEAT_MODE_OFF
+            setPlaybackSpeed(0.95f)
+        }
+    }
+
+    DisposableEffect(Unit) {
+        onDispose { exoPlayer.release() }
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth(0.95f)
+                .fillMaxHeight(0.7f),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.Black)
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        modifier = Modifier.padding(start = 8.dp)
+                    )
+                    IconButton(onClick = onDismiss) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Cerrar",
+                            tint = Color.White
+                        )
+                    }
+                }
+
+                AndroidView(
+                    factory = { ctx ->
+                        PlayerView(ctx).apply {
+                            player = exoPlayer
+                            useController = true
+                            layoutParams = FrameLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT
+                            )
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                )
+            }
         }
     }
 }
