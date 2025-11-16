@@ -1,0 +1,358 @@
+[
+  {
+    "partido": "Acción Popular",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro",
+    "propuestas_principales": [
+      "Fortalecimiento institucional y lucha contra la corrupción",
+      "Políticas de desarrollo regional e infraestructura",
+      "Mejoras en salud y educación públicas"
+    ]
+  },
+  {
+    "partido": "Adelante Pueblo Unido",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Alianza para el Progreso",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centroderecha / liberal pragmático",
+    "propuestas_principales": [
+      "Desarrollo económico y apoyo a la inversión privada",
+      "Mejoras en infraestructura y programas para la educación técnica",
+      "Medidas de seguridad ciudadana"
+    ]
+  },
+  {
+    "partido": "Avanza País - Partido de Integración Social",
+    "candidato_favorito": "no tiene",
+    "ideologia": "derecha / liberal-conservador",
+    "propuestas_principales": [
+      "Promoción de emprendimiento y formalización",
+      "Reforma administrativa para eficiencia del Estado",
+      "Seguridad ciudadana y combate a la delincuencia"
+    ]
+  },
+  {
+    "partido": "Comunidad Política Inka Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Fe en el Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "conservador / centroderecha religiosa",
+    "propuestas_principales": [
+      "Énfasis en valores familiares y sociales",
+      "Políticas de apoyo a la microempresa y emprendimiento local",
+      "Fortalecimiento de la seguridad y el orden público"
+    ]
+  },
+  {
+    "partido": "Frente de la Esperanza 2021",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro / pragmático",
+    "propuestas_principales": [
+      "Lucha anticorrupción",
+      "Mejoras en gestión pública",
+      "Programas sociales focalizados"
+    ]
+  },
+  {
+    "partido": "Frente Popular Agrícola FIA del Perú (FREPAP)",
+    "candidato_favorito": "no tiene",
+    "ideologia": "conservador religioso / agrarista",
+    "propuestas_principales": [
+      "Énfasis en la moral pública y valores religiosos",
+      "Apoyo al sector agrario y al desarrollo rural",
+      "Orden público y medidas conservadoras en lo social"
+    ]
+  },
+  {
+    "partido": "Fuerza Moderna",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Fuerza Popular",
+    "candidato_favorito": "no tiene",
+    "ideologia": "derecha / conservador-populista",
+    "propuestas_principales": [
+      "Políticas económicas pro-mercado",
+      "Seguridad y mano dura contra la delincuencia",
+      "Reformas en gestión pública y propuesta de reactivación económica"
+    ]
+  },
+  {
+    "partido": "Integridad Democrática",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Juntos por el Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "izquierda / progresista",
+    "propuestas_principales": [
+      "Políticas sociales ampliadas (salud, educación, pensiones)",
+      "Mayor regulación y rol del Estado en economía",
+      "Enfoque en derechos humanos y movimientos sociales"
+    ]
+  },
+  {
+    "partido": "Partido Aprista Peruano",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centroizquierda / socialdemócrata (históricamente)",
+    "propuestas_principales": [
+      "Políticas de empleo y desarrollo social",
+      "Fortalecimiento de servicios públicos y programas sociales",
+      "Impulso a la inversión estatal en proyectos estratégicos"
+    ]
+  },
+  {
+    "partido": "Partido Ciudanos por el Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro / socialdemócrata moderado",
+    "propuestas_principales": [
+      "Programas sociales y de inclusión",
+      "Reformas para mejorar la gobernabilidad local",
+      "Enfoque en educación y salud"
+    ]
+  },
+  {
+    "partido": "Partido de los Trabajadores y Emprendedores PTE - Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "izquierda / trabajo y emprendimiento",
+    "propuestas_principales": [
+      "Apoyo a PYMES y emprendedores",
+      "Programas de empleo y formación técnica",
+      "Políticas de protección laboral"
+    ]
+  },
+  {
+    "partido": "Partido Demócrata Unido Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Demócrata Verde",
+    "candidato_favorito": "no tiene",
+    "ideologia": "verde / ecologista",
+    "propuestas_principales": [
+      "Protección ambiental y políticas de sostenibilidad",
+      "Desarrollo rural sostenible",
+      "Promoción de energías renovables"
+    ]
+  },
+  {
+    "partido": "Partido Democrático Federal",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Frente de la Esperanza 2021",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro / pragmático",
+    "propuestas_principales": [
+      "Lucha anticorrupción",
+      "Mejoras en gestión pública",
+      "Programas sociales focalizados"
+    ]
+  },
+  {
+    "partido": "Partido País para Todos",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Patriótico del Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "nacionalista / conservador",
+    "propuestas_principales": [
+      "Políticas de seguridad y defensa del orden público",
+      "Énfasis en soberanía y patriotismo",
+      "Medidas de apoyo a la industria nacional"
+    ]
+  },
+  {
+    "partido": "Partido Político Nacional Perú Libre",
+    "candidato_favorito": "no tiene",
+    "ideologia": "izquierda nacionalista / socialista (asociado históricamente con Perú Libre)",
+    "propuestas_principales": [
+      "Mayor rol del Estado en sectores estratégicos",
+      "Políticas de redistribución y programas sociales",
+      "Reformas estructurales en minería y recursos"
+    ]
+  },
+  {
+    "partido": "Partido Político Perú Primero",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro / pragmático",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Político Peruanos Unidos : ¡Somos Libres!",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Político Popular Voces del Pueblo",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Político Pueblo Consciente",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Político Todo con el Pueblo",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Popular Cristiano - PPC",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centroderecha / cristianodemócrata",
+    "propuestas_principales": [
+      "Políticas centradas en familia y valores cristianos",
+      "Impulso a inversión pública eficiente",
+      "Mejoras en salud y educación con enfoque de calidad"
+    ]
+  },
+  {
+    "partido": "Partido Por el Entendimiento, Recuperación y la Unificación del Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Unidad y Paz",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Partido Morado",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro / liberal progresista",
+    "propuestas_principales": [
+      "Énfasis en institucionalidad y lucha anticorrupción",
+      "Políticas de modernización del Estado",
+      "Enfoque en derechos civiles y reforma educativa"
+    ]
+  },
+  {
+    "partido": "Perú Primero",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro / pragmático",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Podemos Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro derecha / pragmático",
+    "propuestas_principales": [
+      "Apoyo a emprendimiento y PYMES",
+      "Seguridad ciudadana",
+      "Mejoras en gestión pública y servicios"
+    ]
+  },
+  {
+    "partido": "Renovación Popular",
+    "candidato_favorito": "no tiene",
+    "ideologia": "derecha conservadora",
+    "propuestas_principales": [
+      "Políticas conservadoras en lo social",
+      "Enfoque en seguridad ciudadana",
+      "Promoción de la iniciativa privada"
+    ]
+  },
+  {
+    "partido": "Resurgimiento Unido Nacional - Runa",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  },
+  {
+    "partido": "Salvemos al Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centroderecha / pragmático",
+    "propuestas_principales": [
+      "Reformas para la reactivación económica",
+      "Seguridad y orden público",
+      "Programas de formalización empresarial"
+    ]
+  },
+  {
+    "partido": "Somos Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "centro / nacionalista moderado",
+    "propuestas_principales": [
+      "Desarrollo local y municipal",
+      "Programas sociales focalizados",
+      "Seguridad ciudadana y obras públicas"
+    ]
+  },
+  {
+    "partido": "UP Unidad Popular",
+    "candidato_favorito": "no tiene",
+    "ideologia": "izquierda",
+    "propuestas_principales": [
+      "Mayor rol del Estado en políticas sociales",
+      "Programas de empleo e inclusión",
+      "Reformas en favor de sectores populares"
+    ]
+  },
+  {
+    "partido": "Visión Perú",
+    "candidato_favorito": "no tiene",
+    "ideologia": "no tiene",
+    "propuestas_principales": [
+      "por confirmar"
+    ]
+  }
+]

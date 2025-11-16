@@ -1,0 +1,100 @@
+[
+  {
+    "id": "EV-2026-001",
+    "titulo": "Convocatoria a Elecciones Generales 2026",
+    "descripcion": "Anuncio oficial de la convocatoria para las Elecciones Generales 2026.",
+    "fecha": "2025-03-26",
+    "tipo": "convocatoria"
+  },
+  {
+    "id": "EV-2026-002",
+    "titulo": "Inscripción de alianzas electorales (inicio hasta límite)",
+    "descripcion": "Plazo para que los partidos soliciten la conformación de alianzas electorales.",
+    "fecha_inicio": "2025-08-02",
+    "tipo": "inscripción"
+  },
+  {
+    "id": "EV-2026-003",
+    "titulo": "Inscripción de alianzas en el ROP",
+    "descripcion": "Fecha límite para registrar las alianzas electorales en el Registro de Organizaciones Políticas.",
+    "fecha": "2025-09-01",
+    "tipo": "inscripción"
+  },
+  {
+    "id": "EV-2026-004",
+    "titulo": "Cierre del padrón electoral",
+    "descripcion": "Fecha en que se cierra el padrón electoral para efectos de las Elecciones Generales 2026.",
+    "fecha": "2025-10-14",
+    "tipo": "administrativo"
+  },
+  {
+    "id": "EV-2026-005",
+    "titulo": "Elecciones primarias (afiliados / no afiliados)",
+    "descripcion": "Primera ronda de primarias para partidos políticos, según modalidad.",
+    "fecha": "2025-11-30",
+    "tipo": "primarias"
+  },
+  {
+    "id": "EV-2026-006",
+    "titulo": "Elecciones primarias de delegados",
+    "descripcion": "Segunda fecha de primarias, para la elección de delegados en algunos partidos.",
+    "fecha": "2025-12-07",
+    "tipo": "primarias"
+  },
+  {
+    "id": "EV-2026-007",
+    "titulo": "Inscripción de fórmulas presidenciales y listas de candidatos",
+    "descripcion": "Fecha límite para que los partidos presenten sus candidatos presidenciales, congresales y al Parlamento Andino ante el JNE.",
+    "fecha": "2025-12-23",
+    "tipo": "inscripción_candidatos"
+  },
+  {
+    "id": "EV-2026-008",
+    "titulo": "Sorteo de miembros de mesa",
+    "descripcion": "Fecha en que la ONPE sorteará los miembros de mesa para la jornada electoral.",
+    "fecha": "2026-01-29",
+    "tipo": "logístico"
+  },
+  {
+    "id": "EV-2026-009",
+    "titulo": "Resolución de exclusiones y tachas (1ra instancia)",
+    "descripcion": "Plazo máximo para resolver exclusiones y tachas de candidaturas en primera instancia.",
+    "fecha": "2026-02-26",
+    "tipo": "legal"
+  },
+  {
+    "id": "EV-2026-010",
+    "titulo": "Apelaciones sobre exclusiones y tachas",
+    "descripcion": "Fecha límite para presentar apelaciones tras la resolución inicial de tachas o exclusiones.",
+    "fecha": "2026-03-13",
+    "tipo": "legal"
+  },
+  {
+    "id": "EV-2026-011",
+    "titulo": "Inscripción definitiva de candidaturas",
+    "descripcion": "Fecha en que las candidaturas serán registradas oficialmente por el JNE.",
+    "fecha": "2026-03-14",
+    "tipo": "inscripción_candidatos"
+  },
+  {
+    "id": "EV-2026-012",
+    "titulo": "Fin periodo de campaña (cierre de campaña)",
+    "descripcion": "Último momento legal para realizar actividades de campaña antes de la jornada electoral.",
+    "fecha": "2026-04-11",
+    "tipo": "campaña"
+  },
+  {
+    "id": "EV-2026-013",
+    "titulo": "Día de votación - Elecciones Generales (primera vuelta)",
+    "descripcion": "Día en que los ciudadanos acudirán a las urnas para votar por presidente, Congreso y Parlamento Andino.",
+    "fecha": "2026-04-12",
+    "tipo": "votación"
+  },
+  {
+    "id": "EV-2026-014",
+    "titulo": "Segunda vuelta (si aplica)",
+    "descripcion": "En caso de que ninguna fórmula presidencial obtenga mayoría, se realizará la segunda vuelta presidencial.",
+    "fecha": "2026-06-07",
+    "tipo": "votación"
+  }
+]

@@ -1,0 +1,247 @@
+[
+  {
+    "nombre": "I.E. 8188 FE Y ESPERANZA",
+    "direccion": "AV. TUPAC AMARU KM 22.5",
+    "distrito": "CARABAYLLO",
+    "latitud": -11.8845,
+    "longitud": -77.0381
+  },
+  {
+    "nombre": "I.E. 3059 TUPAC AMARU",
+    "direccion": "AV. CHIMPU OCLLO 850",
+    "distrito": "CARABAYLLO",
+    "latitud": -11.8992,
+    "longitud": -77.0503
+  },
+  {
+    "nombre": "I.E. 7059 JOSE ANTONIO ENCINAS",
+    "direccion": "AV. MICAELA BASTIDAS SN",
+    "distrito": "VILLA MARIA DEL TRIUNFO",
+    "latitud": -12.1603,
+    "longitud": -76.9248
+  },
+  {
+    "nombre": "I.E. 6048 JORGE BASADRE",
+    "direccion": "AV. LOS LAURELES S/N",
+    "distrito": "VILLA EL SALVADOR",
+    "latitud": -12.2158,
+    "longitud": -76.938
+  },
+  {
+    "nombre": "I.E. 7083 REPUBLICA DE PANAMA",
+    "direccion": "AV. AREQUIPA 4570",
+    "distrito": "MIRAFLORES",
+    "latitud": -12.1198,
+    "longitud": -77.0305
+  },
+  {
+    "nombre": "COLEGIO SAN AGUSTIN",
+    "direccion": "AV. JAVIER PRADO ESTE 980",
+    "distrito": "SAN ISIDRO",
+    "latitud": -12.0945,
+    "longitud": -77.0378
+  },
+  {
+    "nombre": "I.E. 7003 MANUEL F. BONILLA",
+    "direccion": "AV. AYACUCHO 140",
+    "distrito": "SANTIAGO DE SURCO",
+    "latitud": -12.1331,
+    "longitud": -77.0016
+  },
+  {
+    "nombre": "I.E. 117 MARISCAL CACERES",
+    "direccion": "AV. PROCERES DE LA INDEPENDENCIA 3500",
+    "distrito": "SAN JUAN DE LURIGANCHO",
+    "latitud": -12.001,
+    "longitud": -77.005
+  },
+  {
+    "nombre": "I.E. EDELMIRA DEL PANDO",
+    "direccion": "AV. NICOLAS AYLLON 2450",
+    "distrito": "ATE",
+    "latitud": -12.057,
+    "longitud": -76.953
+  },
+  {
+    "nombre": "I.E. 1010 NUESTRA SEÑORA DE GUADALUPE",
+    "direccion": "AV. ALFONSO UGARTE 1227",
+    "distrito": "CERCADO DE LIMA",
+    "latitud": -12.0583,
+    "longitud": -77.0426
+  },
+  {
+    "nombre": "I.E. 1045 ESTADOS UNIDOS",
+    "direccion": "AV. DEL RIO CDRA 6",
+    "distrito": "PUEBLO LIBRE",
+    "latitud": -12.075,
+    "longitud": -77.055
+  },
+  {
+    "nombre": "I.E. 1157 ANDRES BELLO",
+    "direccion": "AV. MEXICO CDRA 20",
+    "distrito": "LA VICTORIA",
+    "latitud": -12.075,
+    "longitud": -77.01
+  },
+  {
+    "nombre": "I.E. 3049",
+    "direccion": "AV. CARLOS IZAGUIRRE CDRA 10",
+    "distrito": "INDEPENDENCIA",
+    "latitud": -11.995,
+    "longitud": -77.04
+  },
+  {
+    "nombre": "I.E. 8154",
+    "direccion": "AV. CANTA CALLAO CDRA 30",
+    "distrito": "SAN MARTIN DE PORRES",
+    "latitud": -11.99,
+    "longitud": -77.09
+  },
+  {
+    "nombre": "I.E. 1225 ALFONSO UGARTE",
+    "direccion": "AV. LA UNIVERSITARIA S/N",
+    "distrito": "SAN MIGUEL",
+    "latitud": -12.085,
+    "longitud": -77.08
+  },
+  {
+    "nombre": "I.E. 1221",
+    "direccion": "AV. SAN LUIS CDRA 20",
+    "distrito": "SAN BORJA",
+    "latitud": -12.1,
+    "longitud": -76.995
+  },
+  {
+    "nombre": "I.E. 1271",
+    "direccion": "AV. LA CULTURA CDRA 5",
+    "distrito": "SANTA ANITA",
+    "latitud": -12.045,
+    "longitud": -76.97
+  },
+  {
+    "nombre": "I.E. 2024",
+    "direccion": "AV. PROCERES DE HUANDOY CDRA 6",
+    "distrito": "LOS OLIVOS",
+    "latitud": -11.98,
+    "longitud": -77.08
+  },
+  {
+    "nombre": "I.E. 3052",
+    "direccion": "AV. UNIVERSITARIA NORTE CDRA 40",
+    "distrito": "COMAS",
+    "latitud": -11.95,
+    "longitud": -77.06
+  },
+  {
+    "nombre": "I.E. 6052 JOSE OLAYA BALANDRA",
+    "direccion": "AV. DEFENSOR DEL MORRO CDRA 8",
+    "distrito": "CHORRILLOS",
+    "latitud": -12.17,
+    "longitud": -77.02
+  },
+  {
+    "nombre": "I.E. 7071 LA INMACULADA CONCEPCION",
+    "direccion": "JR. CENTENARIO CDRA 2",
+    "distrito": "BARRANCO",
+    "latitud": -12.145,
+    "longitud": -77.02
+  },
+  {
+    "nombre": "I.E. 1086 JESUS REDENTOR",
+    "direccion": "AV. BRASIL CDRA 32",
+    "distrito": "MAGDALENA DEL MAR",
+    "latitud": -12.09,
+    "longitud": -77.065
+  },
+  {
+    "nombre": "I.E. 7088 BELEN",
+    "direccion": "AV. PEDRO MIOTTA KM 2",
+    "distrito": "SAN JUAN DE MIRAFLORES",
+    "latitud": -12.155,
+    "longitud": -76.975
+  },
+  {
+    "nombre": "I.E. 0058",
+    "direccion": "AV. HUAROCHIRI CDRA 10",
+    "distrito": "CIENEGUILLA",
+    "latitud": -12.1,
+    "longitud": -76.8
+  },
+  {
+    "nombre": "I.E. 1135",
+    "direccion": "AV. CANADA CDRA 25",
+    "distrito": "SAN LUIS",
+    "latitud": -12.08,
+    "longitud": -76.99
+  },
+  {
+    "nombre": "I.E. 1046 MIGUEL GRAU",
+    "direccion": "AV. ANGAMOS ESTE CDRA 8",
+    "distrito": "SURQUILLO",
+    "latitud": -12.11,
+    "longitud": -77.02
+  },
+  {
+    "nombre": "I.E. 1207",
+    "direccion": "AV. PERU 1234",
+    "distrito": "RIMAC",
+    "latitud": -12.036,
+    "longitud": -77.028
+  },
+  {
+    "nombre": "I.E. LAURA RODRIGUEZ",
+    "direccion": "AV. CIRCUNVALACION 456",
+    "distrito": "BREÑA",
+    "latitud": -12.059,
+    "longitud": -77.051
+  },
+  {
+    "nombre": "I.E. SANTA ROSA",
+    "direccion": "CALLE 3 S/N",
+    "distrito": "ANCON",
+    "latitud": -11.774,
+    "longitud": -77.172
+  },
+  {
+    "nombre": "I.E. 2025",
+    "direccion": "AV. LOS PROCERES 123",
+    "distrito": "LURIN",
+    "latitud": -12.261,
+    "longitud": -76.883
+  },
+  {
+    "nombre": "I.E. 6022",
+    "direccion": "AV. LIMA 456",
+    "distrito": "PACHACAMAC",
+    "latitud": -12.228,
+    "longitud": -76.891
+  },
+  {
+    "nombre": "I.E. 5129",
+    "direccion": "AV. NESTOR GAMBETTA KM 7.5",
+    "distrito": "PUENTE PIEDRA",
+    "latitud": -11.862,
+    "longitud": -77.075
+  },
+  {
+    "nombre": "I.E. LUIS FELIPE DE LAS CASAS",
+    "direccion": "AV. BRASIL 890",
+    "distrito": "JESUS MARIA",
+    "latitud": -12.072,
+    "longitud": -77.049
+  },
+  {
+    "nombre": "I.E. CESAR VALLEJO",
+    "direccion": "AV. PROLONGACION JAVIER PRADO 7855",
+    "distrito": "LA MOLINA",
+    "latitud": -12.083,
+    "longitud": -76.945
+  },
+  {
+    "nombre": "I.E. 2045",
+    "direccion": "JR. ANCASH CDRA 25",
+    "distrito": "EL AGUSTINO",
+    "latitud": -12.04,
+    "longitud": -76.99
+  }
+]
